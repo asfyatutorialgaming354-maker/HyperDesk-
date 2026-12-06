@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Rounded sky-blue Fluent card -->
+    <path
+        android:fillColor="#0EA5E9"
+        android:pathData="M8,7h32c2.2,0 4,1.8 4,4v26c0,2.2 -1.8,4 -4,4H8c-2.2,0 -4,-1.8 -4,-4V11c0,-2.2 1.8,-4 4,-4z" />
+    <path
+        android:fillColor="#0284C7"
+        android:pathData="M4,28h40v9c0,2.2 -1.8,4 -4,4H8c-2.2,0 -4,-1.8 -4,-4V28z" />
+    <!-- Downward arrow -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M21.5,12h5v11h4.5l-7,7.5 -7,-7.5h4.5z" />
+    <!-- Tray bar -->
+    <path
+        android:fillColor="#E0F2FE"
+        android:pathData="M14,33h20v3H14z" />
+</vector>
