@@ -43,6 +43,7 @@ import com.aazid.hyperdesk.utils.ConfigManager;
 import com.aazid.hyperdesk.utils.DisplayProfileHelper;
 import com.aazid.hyperdesk.utils.IconCache;
 import com.aazid.hyperdesk.utils.LocaleHelper;
+import com.aazid.hyperdesk.utils.ReceiverCompat;
 import com.aazid.hyperdesk.utils.SystemTrayHelper;
 import com.aazid.hyperdesk.utils.ThemeHelper;
 
@@ -1625,7 +1626,7 @@ public class SettingsPagesRenderer {
 
     private float getBatteryTempCelsius() {
         try {
-            Intent status = activity.registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+            Intent status = ReceiverCompat.readStickyBroadcast(activity, Intent.ACTION_BATTERY_CHANGED);
             if (status != null) {
                 int tenths = status.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0);
                 return tenths / 10f;
