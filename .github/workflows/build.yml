@@ -27,10 +27,8 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Clean invalid files & Build Debug APK
+      - name: Accept Android SDK licenses & Build Debug APK
         run: |
-          rm -rf app/src/main/res/mipmap-anypdpi-v26 app/src/main/Java
-          find app/src/main/res -type f ! -name "*.xml" ! -name "*.png" -delete
           export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           export ANDROID_SDK_ROOT="$ANDROID_HOME"
           yes | "$ANDROID_HOME"/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null 2>&1 || true
