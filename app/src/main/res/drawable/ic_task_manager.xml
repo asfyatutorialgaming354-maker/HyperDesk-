@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Dark slate Fluent window -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M8,7h32c2.2,0 4,1.8 4,4v26c0,2.2 -1.8,4 -4,4H8c-2.2,0 -4,-1.8 -4,-4V11c0,-2.2 1.8,-4 4,-4z" />
+    <!-- Window header bar -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M8,7h32c2.2,0 4,1.8 4,4v4H4v-4c0,-2.2 1.8,-4 4,-4z" />
+    <!-- Performance grid lines -->
+    <path
+        android:fillColor="#334155"
+        android:pathData="M7,21h34v1H7zM7,28h34v1H7zM7,35h34v1H7z" />
+    <!-- Live telemetry waveform -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#22C55E"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M7,30L14,30L18,22L22,33L27,18L32,29L36,26L41,26" />
+</vector>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Rounded slate-blue control panel frame -->
+    <path
+        android:fillColor="#0F766E"
+        android:pathData="M8,6h32c2.2,0 4,1.8 4,4v28c0,2.2 -1.8,4 -4,4H8c-2.2,0 -4,-1.8 -4,-4V10c0,-2.2 1.8,-4 4,-4z" />
+    <!-- Inner panel surface -->
+    <path
+        android:fillColor="#F0FDFA"
+        android:pathData="M8,10h32v28H8z" />
+    <!-- Slider tracks -->
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M12,16h24v2.5H12zM12,23h24v2.5H12zM12,30h24v2.5H12z" />
+    <!-- Active progress segments -->
+    <path
+        android:fillColor="#0284C7"
+        android:pathData="M12,16h16v2.5H12z" />
+    <path
+        android:fillColor="#0D9488"
+        android:pathData="M12,23h9v2.5H12z" />
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M12,30h20v2.5H12z" />
+    <!-- Slider thumbs -->
+    <path
+        android:fillColor="#0284C7"
+        android:pathData="M28,17.25m-3.25,0a3.25,3.25 0,1 1,6.5 0a3.25,3.25 0,1 1,-6.5 0" />
+    <path
+        android:fillColor="#0D9488"
+        android:pathData="M21,24.25m-3.25,0a3.25,3.25 0,1 1,6.5 0a3.25,3.25 0,1 1,-6.5 0" />
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M32,31.25m-3.25,0a3.25,3.25 0,1 1,6.5 0a3.25,3.25 0,1 1,-6.5 0" />
+</vector>

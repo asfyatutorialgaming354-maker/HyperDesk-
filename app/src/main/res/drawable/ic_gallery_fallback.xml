@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Back tilted card -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M10,7h28c2.2,0 4,1.8 4,4v26c0,2.2 -1.8,4 -4,4H10c-2.2,0 -4,-1.8 -4,-4V11c0,-2.2 1.8,-4 4,-4z" />
+    <!-- Photo frame sky -->
+    <path
+        android:fillColor="#E0F2FE"
+        android:pathData="M9,11h30v26H9z" />
+    <!-- Sun -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M31,18m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
+    <!-- Back mountain -->
+    <path
+        android:fillColor="#0284C7"
+        android:pathData="M9,37L20,23l9,11 4,-4 6,7z" />
+    <!-- Foreground mountain -->
+    <path
+        android:fillColor="#0369A1"
+        android:pathData="M9,37l9,-9 7,9z" />
+</vector>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Fallback icon used ONLY when Google Chrome APK is not installed -->
+    <path
+        android:fillColor="#E2E8F0"
+        android:pathData="M24,4C12.95,4 4,12.95 4,24s8.95,20 20,20 20,-8.95 20,-20S35.05,4 24,4z" />
+    <path
+        android:fillColor="#EA4335"
+        android:pathData="M24,4c7.36,0 13.79,3.98 17.25,9.9L24,13.9c-5.52,0 -10,4.48 -10,10l-7.25,-4.18C9.4,10.56 16.05,4 24,4z" />
+    <path
+        android:fillColor="#34A853"
+        android:pathData="M6.75,19.72L14,23.9c0,5.52 4.48,10 10,10L19.8,43.5C10.9,41.6 4,33.6 4,24c0,-1.48 0.2,-2.9 0.55,-4.28z" />
+    <path
+        android:fillColor="#FBBC05"
+        android:pathData="M41.25,13.9C42.98,16.86 44,20.31 44,24c0,11.05 -8.95,20 -20,20 -1.45,0 -2.86,-0.16 -4.2,-0.5l4.2,-9.6c5.52,0 10,-4.48 10,-10 0,-3.69 -2,-6.91 -4.98,-8.64z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,15c4.97,0 9,4.03 9,9s-4.03,9 -9,9 -9,-4.03 -9,-9 4.03,-9 9,-9z" />
+    <path
+        android:fillColor="#1A73E8"
+        android:pathData="M24,17.5c3.59,0 6.5,2.91 6.5,6.5s-2.91,6.5 -6.5,6.5 -6.5,-2.91 -6.5,-6.5 2.91,-6.5 6.5,-6.5z" />
+</vector>
