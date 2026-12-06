@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Fallback icon used ONLY when Google Search APK is not installed -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,5c10.49,0 19,8.51 19,19s-8.51,19 -19,19S5,34.49 5,24 13.51,5 24,5z" />
+    <path
+        android:fillColor="#4285F4"
+        android:pathData="M39.5,24.4c0,-1.1 -0.1,-2.2 -0.3,-3.2H24v6.2h8.7c-0.4,2 -1.5,3.7 -3.2,4.9v4h5.2c3,-2.8 4.8,-6.9 4.8,-11.9z" />
+    <path
+        android:fillColor="#34A853"
+        android:pathData="M24,40c4.3,0 8,-1.4 10.7,-3.9l-5.2,-4c-1.4,1 -3.3,1.5 -5.5,1.5 -4.2,0 -7.8,-2.8 -9.1,-6.7H9.6v4.2C12.3,36.5 17.7,40 24,40z" />
+    <path
+        android:fillColor="#FBBC05"
+        android:pathData="M14.9,26.9c-0.3,-1 -0.5,-2 -0.5,-3.1s0.2,-2.1 0.5,-3.1v-4.2H9.6C8.5,18.7 8,21.3 8,23.8s0.5,5.1 1.6,7.3l5.3,-4.2z" />
+    <path
+        android:fillColor="#EA4335"
+        android:pathData="M24,14.2c2.3,0 4.5,0.8 6.1,2.4l4.6,-4.6C32,9.5 28.3,8 24,8 17.7,8 12.3,11.5 9.6,16.9l5.3,4.2c1.3,-3.9 4.9,-6.9 9.1,-6.9z" />
+</vector>
