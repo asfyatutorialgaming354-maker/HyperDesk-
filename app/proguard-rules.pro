@@ -1,7 +1,8 @@
-# Keep model classes and JS/JSON reflection safe
--keepattributes *Annotation*
--keep class com.alfadesk.artdroid.model.** { *; }
--keepclassmembers class com.alfadesk.artdroid.model.** { *; }
+# Keep model and crash diagnostic classes safe
+-keepattributes *Annotation*,SourceFile,LineNumberTable
+-keep class com.aazid.hyperdesk.model.** { *; }
+-keepclassmembers class com.aazid.hyperdesk.model.** { *; }
+-keep class com.aazid.hyperdesk.crash.** { *; }
 
 # Keep WebView JS interface if added
 -keepclassmembers class * {
