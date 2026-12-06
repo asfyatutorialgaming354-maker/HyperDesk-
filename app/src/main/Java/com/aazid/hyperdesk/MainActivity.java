@@ -6,6 +6,7 @@ import android.util.DisplayMetrics;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.aazid.hyperdesk.crash.CrashHandler;
 import com.aazid.hyperdesk.model.DesktopItem;
 import com.aazid.hyperdesk.service.HyperDeskNotificationListenerService;
 import com.aazid.hyperdesk.utils.ConfigManager;
@@ -22,6 +23,7 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        CrashHandler.install(getApplicationContext());
         ConfigManager cfg = new ConfigManager(this);
         LocaleHelper.applyLanguage(cfg);
         ThemeHelper.applyNightMode(cfg);
