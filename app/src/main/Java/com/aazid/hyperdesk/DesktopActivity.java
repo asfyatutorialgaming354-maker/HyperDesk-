@@ -11,6 +11,8 @@ import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
+import android.net.ConnectivityManager;
+import android.net.Network;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -66,7 +68,9 @@ import com.aazid.hyperdesk.utils.ClipboardHelper;
 import com.aazid.hyperdesk.utils.ConfigManager;
 import com.aazid.hyperdesk.utils.DisplayProfileHelper;
 import com.aazid.hyperdesk.utils.IconCache;
+import com.aazid.hyperdesk.crash.CrashHandler;
 import com.aazid.hyperdesk.utils.LocaleHelper;
+import com.aazid.hyperdesk.utils.ReceiverCompat;
 import com.aazid.hyperdesk.utils.RecycleBinManager;
 import com.aazid.hyperdesk.utils.SystemTrayHelper;
 import com.aazid.hyperdesk.utils.ThemeHelper;
@@ -151,6 +155,60 @@ public class DesktopActivity extends AppCompatActivity implements
             updateTopStatusBar();
         }
     };
+
+    private final BroadcastReceiver volumeReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            if (taskbarManager != null) taskbarManager.updateSystemTray();
+            updateTopStatusBar();
+        }
+    };
+
+    private ConnectivityManager.NetworkCallback networkCallback;
+    private boolean networkCallbackRegistered = false;
+
+    private void registerNetworkCallback() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N || networkCallbackRegistered) return;
+        try {
+            ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+            if (cm == null) return;
+            if (networkCallback == null) {
+                networkCallback = new ConnectivityManager.NetworkCallback() {
+                    @Override
+                    public void onAvailable(@NonNull Network network) {
+                        runOnUiThread(() -> {
+                            if (taskbarManager != null) taskbarManager.updateSystemTray();
+                            updateTopStatusBar();
+                        });
+                    }
+
+                    @Override
+                    public void onLost(@NonNull Network network) {
+                        runOnUiThread(() -> {
+                            if (taskbarManager != null) taskbarManager.updateSystemTray();
+                            updateTopStatusBar();
+                        });
+                    }
+                };
+            }
+            cm.registerDefaultNetworkCallback(networkCallback);
+            networkCallbackRegistered = true;
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private void unregisterNetworkCallback() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N || !networkCallbackRegistered || networkCallback == null) return;
+        try {
+            ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+            if (cm != null) {
+                cm.unregisterNetworkCallback(networkCallback);
+            }
+        } catch (Throwable ignored) {
+        } finally {
+            networkCallbackRegistered = false;
+        }
+    }
 
     private final BroadcastReceiver packageReceiver = new BroadcastReceiver() {
         @Override
@@ -272,6 +330,7 @@ public class DesktopActivity extends AppCompatActivity implements
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        CrashHandler.install(getApplicationContext());
         config = new ConfigManager(this);
         LocaleHelper.applyLanguage(config);
         ThemeHelper.applyNightMode(config);
@@ -431,7 +490,7 @@ public class DesktopActivity extends AppCompatActivity implements
         pkgFilter.addAction(Intent.ACTION_PACKAGE_CHANGED);
         pkgFilter.addAction(Intent.ACTION_PACKAGE_REPLACED);
         pkgFilter.addDataScheme("package");
-        ContextCompat.registerReceiver(this, packageReceiver, pkgFilter, ContextCompat.RECEIVER_EXPORTED);
+        ReceiverCompat.registerProtectedSystemReceiver(this, packageReceiver, pkgFilter);
         appManager.registerPackageMonitor(this::reconcilePackagesAndRefresh);
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
@@ -859,12 +918,16 @@ public class DesktopActivity extends AppCompatActivity implements
         HyperDeskNotificationListenerService.addListener(this);
         reconcilePackagesAndRefresh();
 
-        IntentFilter filter = new IntentFilter();
-        filter.addAction(Intent.ACTION_BATTERY_CHANGED);
-        filter.addAction("android.net.conn.CONNECTIVITY_CHANGE");
-        filter.addAction(BluetoothAdapter.ACTION_STATE_CHANGED);
-        filter.addAction("android.media.VOLUME_CHANGED_ACTION");
-        ContextCompat.registerReceiver(this, systemReceiver, filter, ContextCompat.RECEIVER_EXPORTED);
+        IntentFilter sysFilter = new IntentFilter();
+        sysFilter.addAction(Intent.ACTION_BATTERY_CHANGED);
+        sysFilter.addAction(BluetoothAdapter.ACTION_STATE_CHANGED);
+        ReceiverCompat.registerProtectedSystemReceiver(this, systemReceiver, sysFilter);
+
+        IntentFilter volFilter = new IntentFilter();
+        volFilter.addAction("android.media.VOLUME_CHANGED_ACTION");
+        ReceiverCompat.registerExternalReceiver(this, volumeReceiver, volFilter);
+
+        registerNetworkCallback();
     }
 
     @Override
@@ -873,20 +936,19 @@ public class DesktopActivity extends AppCompatActivity implements
         taskbarManager.stopUpdates();
         widgetHandler.removeCallbacks(widgetTicker);
         HyperDeskNotificationListenerService.removeListener(this);
-        try {
-            unregisterReceiver(systemReceiver);
-        } catch (Exception ignored) {
-        }
+        ReceiverCompat.unregisterSafely(this, systemReceiver);
+        ReceiverCompat.unregisterSafely(this, volumeReceiver);
+        unregisterNetworkCallback();
         config.saveDesktopItems(desktopItems);
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        try {
-            unregisterReceiver(packageReceiver);
-        } catch (Exception ignored) {
-        }
+        ReceiverCompat.unregisterSafely(this, packageReceiver);
+        ReceiverCompat.unregisterSafely(this, systemReceiver);
+        ReceiverCompat.unregisterSafely(this, volumeReceiver);
+        unregisterNetworkCallback();
         if (appManager != null) {
             appManager.unregisterPackageMonitor();
         }
