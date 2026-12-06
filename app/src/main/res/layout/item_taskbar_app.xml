@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="@dimen/taskbar_item_size"
+    android:layout_height="@dimen/taskbar_item_size"
+    android:layout_marginHorizontal="3dp"
+    android:background="@drawable/bg_desktop_item_selector"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="4dp">
+
+    <ImageView
+        android:id="@+id/ivTaskbarAppIcon"
+        android:layout_width="@dimen/taskbar_icon_size"
+        android:layout_height="@dimen/taskbar_icon_size"
+        android:adjustViewBounds="true"
+        android:contentDescription="Taskbar App"
+        android:scaleType="fitCenter" />
+
+    <View
+        android:id="@+id/viewTaskbarRunningDot"
+        android:layout_width="14dp"
+        android:layout_height="3dp"
+        android:layout_marginTop="2dp"
+        android:background="@drawable/bg_running_indicator"
+        android:visibility="invisible" />
+</LinearLayout>
