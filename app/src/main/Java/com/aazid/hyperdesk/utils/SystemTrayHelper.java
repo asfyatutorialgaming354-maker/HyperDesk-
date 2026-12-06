@@ -89,8 +89,7 @@ public class SystemTrayHelper {
 
     public static int getBatteryLevel(Context context) {
         try {
-            IntentFilter filter = new IntentFilter(Intent.ACTION_BATTERY_CHANGED);
-            Intent status = context.registerReceiver(null, filter);
+            Intent status = ReceiverCompat.readStickyBroadcast(context, Intent.ACTION_BATTERY_CHANGED);
             if (status != null) {
                 int level = status.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
                 int scale = status.getIntExtra(BatteryManager.EXTRA_SCALE, 100);
@@ -105,7 +104,7 @@ public class SystemTrayHelper {
 
     public static boolean isBatteryCharging(Context context) {
         try {
-            Intent status = context.registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+            Intent status = ReceiverCompat.readStickyBroadcast(context, Intent.ACTION_BATTERY_CHANGED);
             if (status != null) {
                 int plugged = status.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0);
                 return plugged != 0;
